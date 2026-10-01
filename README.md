@@ -1,6 +1,6 @@
 # Artist List
 
-Projeto do desafio de 20 dias da Escola Nova Era Tech para aprender Jetpack Compose na prática.
+Projeto do desafio de 30 dias da Escola Nova Era Tech para aprender Jetpack Compose na prática.
 
 O app mostra uma lista de artistas com foto, tempo da última vez online e uma imagem da obra. A interface é feita só com Compose: lista preguiçosa, cards, tema Material 3 e preview no Android Studio.
 
