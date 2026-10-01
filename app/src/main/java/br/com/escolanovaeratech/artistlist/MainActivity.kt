@@ -4,40 +4,18 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.annotation.DrawableRes
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import br.com.escolanovaeratech.artistlist.ui.theme.ArtistlistTheme
 
 
@@ -50,125 +28,19 @@ class MainActivity : ComponentActivity() {
                 // A surface container using the 'background' color from the theme
                 Surface(
                     modifier = Modifier.fillMaxSize(),
-                    color = MaterialTheme.colorScheme.background
+                    color = MaterialTheme.colorScheme.background,
                 ) {
-                    val picasso = Artist(
-                        name = "Pablo Picasso",
-                        lastSeenOnline = "3 min",
-                        image = R.drawable.ic_pablo_picasso,
-                        art = R.drawable.ic_beijo
-                    )
-
-                    val leonardo = Artist(
-                        name = "Leonardo da Vinci",
-                        lastSeenOnline = "4 min",
-                        image = R.drawable.ic_leonardo_da_vinci,
-                        art = R.drawable.ic_mona_lisa
-                    )
-
-                    val salvador = Artist(
-                        name = "Salvador Dali",
-                        lastSeenOnline = "5 min",
-                        image = R.drawable.ic_salvador_dali,
-                        art = R.drawable.ic_persistence_of_memory
-                    )
-
-                    val vanGogh = Artist(
-                        name = "Vicent Van Gogh",
-                        lastSeenOnline = "15 min",
-                        image = R.drawable.ic_vincent_van_gogh,
-                        art = R.drawable.ic_starry_night
-                    )
-
-                    val artists = listOf(vanGogh, leonardo, salvador, picasso)
-
-                    LazyColumn(
-                        modifier = Modifier.fillMaxSize(),
-                        contentPadding = WindowInsets.safeDrawing.asPaddingValues()
+                    Column(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(WindowInsets.safeDrawing.asPaddingValues()),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.Center
                     ) {
-                        items(artists) { artist ->
-                            ArtistCardRow(artist = artist) {
-
-                            }
-                        }
+                        Text("Hello World")
                     }
                 }
             }
-        }
-    }
-}
-
-@Composable
-fun ArtistCardRow(
-    artist: Artist,
-    onClick: () -> Unit
-) {
-    Column(
-        modifier = Modifier
-            .padding(8.dp)
-            .clickable(onClick = onClick)
-    ) {
-        Row(
-            modifier = Modifier
-                .padding(8.dp)
-                .fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Image(
-                modifier = Modifier
-                    .size(60.dp)
-                    .clip(CircleShape),
-                contentScale = ContentScale.FillWidth,
-                painter = painterResource(id = artist.image), contentDescription = "Artist image"
-            )
-            Spacer(modifier = Modifier.size(16.dp))
-            Column {
-                Text(
-                    text = artist.name,
-                    fontSize = 18.sp,
-                    fontWeight = FontWeight.SemiBold
-                )
-                Text(
-                    text = artist.lastSeenOnline, color = Color.Gray
-                )
-            }
-        }
-        Spacer(modifier = Modifier.size(4.dp))
-        Card(
-            modifier = Modifier.padding(8.dp),
-            elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
-        ) {
-            Image(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(200.dp)
-                    .clip(shape = RoundedCornerShape(2.dp)),
-                contentScale = ContentScale.Crop,
-                painter = painterResource(id = artist.art), contentDescription = "Artist art"
-            )
-        }
-    }
-}
-
-data class Artist(
-    val name: String,
-    val lastSeenOnline: String,
-    @param:DrawableRes val image: Int,
-    @param:DrawableRes val art: Int
-)
-
-@Preview(showBackground = true)
-@Composable
-fun ArtistCardRowPreview() {
-    ArtistlistTheme {
-        val leonardo = Artist(
-            name = "Leonardo da Vinci",
-            lastSeenOnline = "3 min",
-            image = R.drawable.ic_leonardo_da_vinci,
-            art = R.drawable.ic_mona_lisa
-        )
-        ArtistCardRow(artist = leonardo) {
-
         }
     }
 }
