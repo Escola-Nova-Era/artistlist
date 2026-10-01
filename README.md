@@ -4,6 +4,10 @@ Projeto do desafio de 20 dias da Escola Nova Era Tech para aprender Jetpack Comp
 
 O app mostra uma lista de artistas com foto, tempo da última vez online e uma imagem da obra. A interface é feita só com Compose: lista preguiçosa, cards, tema Material 3 e preview no Android Studio.
 
+<img width="260" alt="Screenshot_20261001_095049" src="https://github.com/user-attachments/assets/6333efde-4463-4b65-87e8-2e74f607c732" />
+<img width="260" alt="Screenshot_20261001_095058" src="https://github.com/user-attachments/assets/b914df36-ea07-42d2-93d4-0131023421ca" />
+
+
 ## Tecnologias
 
 | Tecnologia | Versão |
